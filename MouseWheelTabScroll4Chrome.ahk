@@ -1,10 +1,9 @@
 ; Mouse Wheel Tab Scroll 4 Chrome
 ; -------------------------------
-; Scroll though Chrome tabs with your mouse wheel when hovering over the tab bar.
+; Scroll through Chrome tabs with your mouse wheel when hovering over the tab bar.
 ; If the Chrome window is inactive when starting to scroll, it will be activated.
 
 #NoEnv	; Recommended for performance and compatibility with future AutoHotkey releases.
-; #Warn	; Enable warnings to assist with detecting common errors.
 #SingleInstance force	; Determines whether a script is allowed to run again when it is already running.
 #UseHook Off	; Using the keyboard hook is usually preferred for hotkeys - but here we only need the mouse hook.
 #InstallMouseHook
@@ -15,26 +14,14 @@ Menu, Tray, Tip, Mousewheel tab scroll for Chrome (1.0.3)
 
 WheelUp::
 WheelDown::
-	;CoordMode, Mouse, Window
 	MouseGetPos,, ypos, id
 
 	WinGetClass, class, ahk_id %id%
-	;WinGet, maximized, MinMax, %id%
-	;WinGetPos, wX, wY, , , A
 
-	;CoordMode, Mouse, Screen
-	;MouseGetPos,, MousescreenY, id
+	SendInput, {%A_ThisHotkey%}
 
-	;ToolTip, ypos: %ypos% mY: %MousescreenY% wY: %wY% %id% %class%
-
-	If (ypos < 60 and (InStr(class,"Chrome_WidgetWin") or InStr(class,"Progman")))
+	If (ypos < 80 and (InStr(class,"Chrome_WidgetWin") or InStr(class,"Progman") or InStr(class,"MozillaWindowClass")))
 	{
-
-
-
-		;if (maximized)
-			;WinActivate ahk_id %id%
-
 		IfWinNotActive ahk_id %id%
 			WinActivate ahk_id %id%
 		If A_ThisHotkey = WheelUp
